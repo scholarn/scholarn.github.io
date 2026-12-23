@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scholarn — Multipurpose Learning &amp; Academic Hub</title>
+  <!-- Load Inter font for clean readability across devices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' }
+            }
+          },
+          animation: {
+            floatSlow: 'floatSlow 6s ease-in-out infinite'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#fafbff] text-slate-900 antialiased selection:bg-indigo-600 selection:text-white overflow-x-hidden">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/75 backdrop-blur-xl border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-rose-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+          </svg>
+        </span>
+        <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-indigo-700 to-fuchsia-600 bg-clip-text text-transparent">
+          Scholarn
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#modes" class="hover:text-indigo-600 transition-colors">Workspaces</a>
+        <a href="#tracks" class="hover:text-indigo-600 transition-colors">Programs</a>
+        <a href="#resources" class="hover:text-indigo-600 transition-colors">Resources</a>
+        <a href="#enroll" class="px-4 py-2 rounded-full bg-slate-900 text-white hover:bg-gradient-to-r hover:from-indigo-600 hover:to-fuchsia-600 transition-all shadow-sm">
+          Get Started
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#modes" class="block px-3 py-2.5 rounded-xl hover:bg-indigo-50 hover:text-indigo-700">Workspaces</a>
+      <a href="#tracks" class="block px-3 py-2.5 rounded-xl hover:bg-indigo-50 hover:text-indigo-700">Programs</a>
+      <a href="#resources" class="block px-3 py-2.5 rounded-xl hover:bg-indigo-50 hover:text-indigo-700">Resources</a>
+      <a href="#enroll" class="block px-3 py-2.5 rounded-xl bg-indigo-600 text-white text-center">Get Started</a>
+    </div>
+  </header>
+
+  <!-- Hero Section with Colourful Mesh Glow & Custom SVG Illustration -->
+  <section class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24">
+    <!-- Decorative Colourful Blobs -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-fuchsia-300/35 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-12 -right-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-sky-300/35 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-amber-200/35 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Hero Copy -->
+      <div class="lg:col-span-7 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-indigo-100 shadow-sm text-xs sm:text-sm font-semibold text-indigo-700 mb-5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Scholarn Cloud · Campus, Classroom &amp; Self-Study Hub
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-slate-900">
+          Learn, Teach &amp; Create in
+          <span class="bg-gradient-to-r from-indigo-600 via-fuchsia-600 to-amber-500 bg-clip-text text-transparent">
+            Vibrant Harmony
+          </span>
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          From interactive lectures and lab notes to exam prep, research boards, and student portals — one colourful workspace built for every screen.
+        </p>
+
+        <div class="mt-7 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+          <a href="#tracks" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold shadow-lg shadow-indigo-500/25 hover:opacity-95 transition">
+            Explore Programs
+          </a>
+          <a href="#modes" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white text-slate-800 font-semibold border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 transition">
+            Switch Workspace
+          </a>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="mt-9 grid grid-cols-3 gap-3 max-w-md mx-auto lg:mx-0">
+          <div class="p-3 rounded-2xl bg-white/90 border border-slate-200/70 shadow-sm">
+            <div class="text-xl sm:text-2xl font-extrabold text-indigo-600">120+</div>
+            <div class="text-xs text-slate-500 font-medium">Courses</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-white/90 border border-slate-200/70 shadow-sm">
+            <div class="text-xl sm:text-2xl font-extrabold text-fuchsia-600">45K</div>
+            <div class="text-xs text-slate-500 font-medium">Learners</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-white/90 border border-slate-200/70 shadow-sm">
+            <div class="text-xl sm:text-2xl font-extrabold text-amber-600">99%</div>
+            <div class="text-xs text-slate-500 font-medium">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Education Vector Graphic -->
+      <div class="lg:col-span-5">
+        <div class="relative rounded-[2rem] bg-white/90 backdrop-blur-xl border border-white ring-1 ring-slate-200/70 shadow-2xl shadow-indigo-900/10 p-4 sm:p-6 animate-floatSlow">
+          <svg viewBox="0 0 420 320" class="w-full h-auto rounded-2xl" role="img" aria-label="Colorful Scholarn education illustration">
+            <defs>
+              <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#eef2ff" />
+                <stop offset="50%" stop-color="#fdf4ff" />
+                <stop offset="100%" stop-color="#fffbeb" />
+              </linearGradient>
+              <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4f46e5" />
+                <stop offset="100%" stop-color="#ec4899" />
+              </linearGradient>
+            </defs>
+            <rect width="420" height="320" rx="20" fill="url(#bgGrad)" />
+            <!-- Floating Orbit Rings -->
+            <circle cx="210" cy="160" r="110" fill="none" stroke="#c7d2fe" stroke-width="2" stroke-dasharray="6 6" />
+            <!-- Central Dashboard Card -->
+            <rect x="75" y="65" width="270" height="175" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+            <rect x="95" y="88" width="110" height="14" rx="7" fill="url(#cardGrad)" />
+            <rect x="95" y="114" width="230" height="10" rx="5" fill="#e2e8f0" />
+            <rect x="95" y="134" width="170" height="10" rx="5" fill="#f1f5f9" />
+            <!-- Bar Chart Graphic -->
+            <rect x="98" y="196" width="28" height="28" rx="6" fill="#6366f1" />
+            <rect x="138" y="176" width="28" height="48" rx="6" fill="#a855f7" />
+            <rect x="178" y="160" width="28" height="64" rx="6" fill="#ec4899" />
+            <rect x="218" y="184" width="28" height="40" rx="6" fill="#f59e0b" />
+            <rect x="258" y="152" width="28" height="72" rx="6" fill="#10b981" />
+            <!-- Accent Badges -->
+            <circle cx="348" cy="72" r="24" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" />
+            <text x="348" y="78" text-anchor="middle" font-size="20">🎓</text>
+            <circle cx="66" cy="242" r="24" fill="#dcfce7" stroke="#10b981" stroke-width="2" />
+            <text x="66" y="248" text-anchor="middle" font-size="20">📚</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Multipurpose Workspace Switcher -->
+  <section id="modes" class="py-14 bg-white border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Multipurpose Modes</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Tailored for Every Role</h2>
+        </div>
+        <!-- Interactive Role Pills -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Workspace roles">
+          <button data-role="students" class="role-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm">Students</button>
+          <button data-role="teachers" class="role-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Teachers</button>
+          <button data-role="institutions" class="role-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Institutions</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Role Panel -->
+      <div id="role-panel" class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-indigo-50 via-purple-50 to-amber-50 border border-indigo-100 grid md:grid-cols-3 gap-5">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Filterable Programs & Courses -->
+  <section id="tracks" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-600">Academic Catalog</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Popular Learning Tracks</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white">All</button>
+          <button data-filter="stem" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-300">STEM &amp; AI</button>
+          <button data-filter="design" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-300">Design &amp; Media</button>
+          <button data-filter="humanities" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-300">Humanities</button>
+        </div>
+      </div>
+
+      <div id="tracks-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article data-category="stem" class="track-card rounded-3xl bg-white p-6 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center text-xl mb-4">🧪</div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700">STEM &amp; AI</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-3">Applied Computing &amp; Data</h3>
+          <p class="text-sm text-slate-600 mt-1.5">Interactive notebooks, visual algorithms, and guided capstone labs.</p>
+        </article>
+
+        <article data-category="design" class="track-card rounded-3xl bg-white p-6 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-pink-500 text-white flex items-center justify-center text-xl mb-4">🎨</div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-fuchsia-50 text-fuchsia-700">Design &amp; Media</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-3">Visual Systems &amp; UX Studio</h3>
+          <p class="text-sm text-slate-600 mt-1.5">Color theory, responsive layouts, critiques, and portfolio showcases.</p>
+        </article>
+
+        <article data-category="humanities" class="track-card rounded-3xl bg-white p-6 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-xl mb-4">🌍</div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800">Humanities</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-3">Global Studies &amp; Rhetoric</h3>
+          <p class="text-sm text-slate-600 mt-1.5">Primary source archives, seminar prompts, and citation builders.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources & Quick Enrollment CTA -->
+  <section id="resources" class="py-14 bg-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Instant Toolkit</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+          Syllabi, Study Planners &amp; Live Events in One Place
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl">
+          Sync schedules across phones, tablets, and desktops with zero clutter.
+        </p>
+      </div>
+
+      <!-- Enrollment / Newsletter Form -->
+      <div id="enroll" class="lg:col-span-5 bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-7 shadow-2xl">
+        <form id="enroll-form" class="space-y-3">
+          <label for="email-input" class="block text-sm font-semibold text-white">Start your free Scholarn pass</label>
+          <input
+            id="email-input"
+            type="email"
+            required
+            placeholder="you@scholarn.github.io"
+            class="w-full px-4 py-3 rounded-xl bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400"
+          />
+          <button type="submit" class="w-full py-3 rounded-xl font-semibold bg-gradient-to-r from-amber-400 via-rose-400 to-fuchsia-500 text-slate-950 hover:brightness-105 transition">
+            Join Scholarn
+          </button>
+        </form>
+        <p id="enroll-msg" class="mt-3 text-xs sm:text-sm text-emerald-300 hidden"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 py-8 text-center text-xs sm:text-sm px-4">
+    <p>© <span id="year"></span> Scholarn Education Platform. Designed for all devices.</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle with safe error handling
+    try {
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+      // Role workspace data & switcher
+      const roleData = {
+        students: [
+          { title: 'Smart Study Decks', desc: 'Flashcards, Pomodoro timers, and annotated reading lists.', badge: 'bg-indigo-600' },
+          { title: 'Exam & Lab Tracker', desc: 'Deadlines, rubrics, and progress bars in one view.', badge: 'bg-fuchsia-600' },
+          { title: 'Peer Study Rooms', desc: 'Share notes, diagrams, and Q&A threads effortlessly.', badge: 'bg-emerald-600' }
+        ],
+        teachers: [
+          { title: 'Lesson Builder', desc: 'Combine slides, quizzes, and visuals in minutes.', badge: 'bg-purple-600' },
+          { title: 'Instant Feedback', desc: 'Reusable rubric comments and submission summaries.', badge: 'bg-rose-600' },
+          { title: 'Attendance & Roster', desc: 'Exportable reports for classes, cohorts, and workshops.', badge: 'bg-amber-500' }
+        ],
+        institutions: [
+          { title: 'Multi-Campus Portals', desc: 'Unified branding for departments, clubs, and libraries.', badge: 'bg-sky-600' },
+          { title: 'Analytics Overview', desc: 'Track engagement, completion rates, and resource reach.', badge: 'bg-indigo-700' },
+          { title: 'Event & Admissions Hub', desc: 'Open days, webinars, and applicant checklists.', badge: 'bg-teal-600' }
+        ]
+      };
+
+      const rolePanel = document.getElementById('role-panel');
+      const roleButtons = document.querySelectorAll('.role-btn');
+
+      function renderRole(role) {
+        const items = roleData[role] || roleData.students;
+        rolePanel.innerHTML = items.map((item) => `
+          <div class="rounded-2xl bg-white p-5 border border-slate-200/70 shadow-sm">
+            <span class="inline-block w-3 h-3 rounded-full ${item.badge} mb-3"></span>
+            <h3 class="font-bold text-slate-900">${item.title}</h3>
+            <p class="text-sm text-slate-600 mt-1">${item.desc}</p>
+          </div>
+        `).join('');
+
+        roleButtons.forEach((btn) => {
+          const active = btn.dataset.role === role;
+          btn.className = active
+            ? 'role-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm'
+            : 'role-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        });
+      }
+
+      roleButtons.forEach((btn) => btn.addEventListener('click', () => renderRole(btn.dataset.role)));
+      renderRole('students');
+
+      // Catalog category filtering
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const trackCards = document.querySelectorAll('.track-card');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterButtons.forEach((b) => {
+            const isSelected = b === btn;
+            b.className = isSelected
+              ? 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white'
+              : 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-300';
+          });
+
+          trackCards.forEach((card) => {
+            const match = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      // Non-blocking inline enrollment confirmation
+      const enrollForm = document.getElementById('enroll-form');
+      const enrollMsg = document.getElementById('enroll-msg');
+      enrollForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email-input').value.trim();
+        enrollMsg.textContent = `Welcome to Scholarn! Starter kit link prepared for ${email}.`;
+        enrollMsg.classList.remove('hidden');
+        enrollForm.reset();
+      });
+
+      // Dynamic copyright year
+      document.getElementById('year').textContent = new Date().getFullYear();
+    } catch (err) {
+      console.error('Initialization error:', err);
+    }
+  </script>
+</body>
+</html>
